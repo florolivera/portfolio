@@ -1,0 +1,47 @@
+🧠 ¿Qué es el z-index?
+El z-index en CSS controla el orden de apilamiento de los elementos. Es decir, quién está "encima" de quién cuando se superponen.
+
+Imaginátelo así:
+
+📄 Cada elemento en tu página es como una hoja de papel en una pila.
+🧩 El z-index define en qué altura de la pila está esa hoja.
+
+✏️ Reglas clave
+Funciona solo en elementos con position: relative, absolute, fixed o sticky.
+
+Cuanto mayor sea el número, más "arriba" va a estar el elemento.
+
+El valor por defecto es auto (como si tuviera un z-index: 0).
+
+Podés usar valores positivos y negativos (z-index: -1 lo manda hacia atrás).
+
+
+🎨 Ejemplo práctico
+----------------------------
+css
+Copiar
+Editar
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: white;
+  z-index: 100;
+}
+
+.menu-desplegable {
+  position: absolute;
+  top: 50px;
+  z-index: 101; /* se verá por encima del header */
+}
+-----------------------------
+
+
+En este caso:
+
+El header está fijo arriba.
+
+La menu-desplegable está por encima, porque tiene un z-index mayor.
+
+⚠️ Ojo con esto:
+Si tenés un header con position: fixed y no le ponés z-index, y otro elemento se superpone con z-index: 1, es posible que ese otro lo tape. Por eso, cuando fijás algo como un header, siempre es buena práctica ponerle un z-index alto.
